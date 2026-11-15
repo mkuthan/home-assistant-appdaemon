@@ -63,11 +63,11 @@ class SolarApp(hass.Hass):
             # outdoor humidity if weather forecast isn't available
             humidity_out_fallback=80.0,
             # regular consumption when in away mode
-            regular_consumption_away=EnergyKwh(0.35),
+            regular_consumption_away=EnergyKwh(0.45),
             # consumption during daytime
             regular_consumption_day=EnergyKwh(0.6),
             # consumption during evening
-            regular_consumption_evening=EnergyKwh(1.0),
+            regular_consumption_evening=EnergyKwh(1.2),
             # threshold for exporting PV energy, net price
             pv_export_threshold_price=EnergyPrice.per_mwh(Money.pln(Decimal(150))),
             # evening margin added to midday avg price for battery discharge threshold
