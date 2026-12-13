@@ -1,4 +1,5 @@
 import logging
+from datetime import time
 from decimal import Decimal
 from unittest.mock import Mock
 
@@ -22,7 +23,8 @@ from entities.entities import (
     PV_FORECAST_TOMORROW_ENTITY,
     SLOT1_DISCHARGE_CURRENT_ENTITY,
     SLOT1_DISCHARGE_ENABLED_ENTITY,
-    SLOT1_DISCHARGE_TIME_ENTITY,
+    SLOT1_DISCHARGE_END_TIME_ENTITY,
+    SLOT1_DISCHARGE_START_TIME_ENTITY,
     WEATHER_FORECAST_ENTITY,
 )
 from solar.solar_state_factory import DefaultSolarStateFactory
@@ -89,7 +91,8 @@ def state_values(
         f"{ECO_MODE_ENTITY}:": "on",
         f"{INVERTER_STORAGE_MODE_ENTITY}:": "Self-Use + Reserve/Backup",
         f"{SLOT1_DISCHARGE_ENABLED_ENTITY}:": "on",
-        f"{SLOT1_DISCHARGE_TIME_ENTITY}:": "19:00-20:00",
+        f"{SLOT1_DISCHARGE_START_TIME_ENTITY}:": "19:00:00",
+        f"{SLOT1_DISCHARGE_END_TIME_ENTITY}:": "20:00:00",
         f"{SLOT1_DISCHARGE_CURRENT_ENTITY}:": "45.0",
         f"{HEATING_ENTITY}:": "heat",
         f"{HEATING_ENTITY}:temperature": "22.0",
@@ -131,7 +134,8 @@ def test_create(
     assert result.is_eco_mode is True
     assert result.inverter_storage_mode == StorageMode.SELF_USE
     assert result.is_slot1_discharge_enabled is True
-    assert result.slot1_discharge_time == "19:00-20:00"
+    assert result.slot1_discharge_start_time == time.fromisoformat("19:00:00")
+    assert result.slot1_discharge_end_time == time.fromisoformat("20:00:00")
     assert result.slot1_discharge_current == BatteryCurrent(45.0)
     assert result.hvac_heating_mode == "heat"
     assert result.hvac_heating_temperature == Celsius(22.0)
@@ -157,7 +161,8 @@ def test_create(
         (f"{ECO_MODE_ENTITY}:", "Can't create state, missing: is_eco_mode"),
         (f"{INVERTER_STORAGE_MODE_ENTITY}:", "Can't create state, missing: inverter_storage_mode"),
         (f"{SLOT1_DISCHARGE_ENABLED_ENTITY}:", "Can't create state, missing: is_slot1_discharge_enabled"),
-        (f"{SLOT1_DISCHARGE_TIME_ENTITY}:", "Can't create state, missing: slot1_discharge_time"),
+        (f"{SLOT1_DISCHARGE_START_TIME_ENTITY}:", "Can't create state, missing: slot1_discharge_start_time"),
+        (f"{SLOT1_DISCHARGE_END_TIME_ENTITY}:", "Can't create state, missing: slot1_discharge_end_time"),
         (f"{SLOT1_DISCHARGE_CURRENT_ENTITY}:", "Can't create state, missing: slot1_discharge_current"),
         (f"{HEATING_ENTITY}:", "Can't create state, missing: hvac_heating_mode"),
         (f"{HEATING_ENTITY}:temperature", "Can't create state, missing: hvac_heating_temperature"),

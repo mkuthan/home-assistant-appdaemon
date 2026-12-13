@@ -1,5 +1,7 @@
+from datetime import time
+
 import pytest
-from utils.safe_converters import safe_bool, safe_dict, safe_float, safe_int, safe_list, safe_str
+from utils.safe_converters import safe_bool, safe_dict, safe_float, safe_int, safe_list, safe_str, safe_time
 
 
 @pytest.mark.parametrize(
@@ -70,6 +72,23 @@ def test_safe_bool(input_value: object, expected: bool | None) -> None:
 )
 def test_safe_str(input_value: object, expected: str | None) -> None:
     assert safe_str(input_value) == expected
+
+
+@pytest.mark.parametrize(
+    ("input_value", "expected"),
+    [
+        ("19:00", time.fromisoformat("19:00:00")),
+        ("19:00:00", time.fromisoformat("19:00:00")),
+        ("07:30", time.fromisoformat("07:30:00")),
+        (None, None),
+        ("", None),
+        ("unknown", None),
+        ("unavailable", None),
+        ("invalid", None),
+    ],
+)
+def test_safe_time(input_value: object, expected: time | None) -> None:
+    assert safe_time(input_value) == expected
 
 
 @pytest.mark.parametrize(

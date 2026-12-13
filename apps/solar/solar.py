@@ -12,8 +12,10 @@ from entities.entities import (
     INVERTER_STORAGE_MODE_ENTITY,
     SLOT1_DISCHARGE_CURRENT_ENTITY,
     SLOT1_DISCHARGE_ENABLED_ENTITY,
-    SLOT1_DISCHARGE_TIME_ENTITY,
+    SLOT1_DISCHARGE_END_TIME_ENTITY,
+    SLOT1_DISCHARGE_START_TIME_ENTITY,
 )
+from solar.battery_discharge_slot import BatteryDischargeSlot
 from solar.battery_discharge_slot_estimator import BatteryDischargeSlotEstimator
 from solar.battery_max_current_estimator import BatteryMaxCurrentEstimator
 from solar.battery_reserve_soc_estimator import BatteryReserveSocEstimator
@@ -152,11 +154,7 @@ class Solar:
 
         if estimated_battery_discharge_slot is not None:
             self.appdaemon_logger.log("Enable battery discharge slot: %s", estimated_battery_discharge_slot)
-            self._set_slot1_discharge(
-                state,
-                estimated_battery_discharge_slot.time_str(),
-                estimated_battery_discharge_slot.current,
-            )
+            self._set_slot1_discharge(state, estimated_battery_discharge_slot)
             self._enable_slot1_discharge(state)
         else:
             self.appdaemon_logger.log("Disable battery discharge")
@@ -175,11 +173,7 @@ class Solar:
 
         if estimated_battery_discharge_slot is not None:
             self.appdaemon_logger.log("Enable battery discharge slot: %s", estimated_battery_discharge_slot)
-            self._set_slot1_discharge(
-                state,
-                estimated_battery_discharge_slot.time_str(),
-                estimated_battery_discharge_slot.current,
-            )
+            self._set_slot1_discharge(state, estimated_battery_discharge_slot)
             self._enable_slot1_discharge(state)
         else:
             self.appdaemon_logger.log("Disable battery discharge")
@@ -250,23 +244,30 @@ class Solar:
             entity_id=EXCESS_ENERGY_ENTITY,
         )
 
-    def _set_slot1_discharge(self, state: SolarState, discharge_time: str, discharge_current: BatteryCurrent) -> None:
-        current_discharge_time = state.slot1_discharge_time
-        if current_discharge_time != discharge_time:
+    def _set_slot1_discharge(self, state: SolarState, discharge_slot: BatteryDischargeSlot) -> None:
+        if state.slot1_discharge_start_time != discharge_slot.start_time:
             self.appdaemon_service.call_service(
-                "text/set_value",
+                "time/set_value",
                 callback=LoggingAppdaemonCallback(self.appdaemon_logger),
-                entity_id=SLOT1_DISCHARGE_TIME_ENTITY,
-                value=discharge_time,
+                entity_id=SLOT1_DISCHARGE_START_TIME_ENTITY,
+                time=discharge_slot.start_time.isoformat(),
+            )
+
+        if state.slot1_discharge_end_time != discharge_slot.end_time:
+            self.appdaemon_service.call_service(
+                "time/set_value",
+                callback=LoggingAppdaemonCallback(self.appdaemon_logger),
+                entity_id=SLOT1_DISCHARGE_END_TIME_ENTITY,
+                time=discharge_slot.end_time.isoformat(),
             )
 
         current_discharge_current = state.slot1_discharge_current
-        if current_discharge_current != discharge_current:
+        if current_discharge_current != discharge_slot.current:
             self.appdaemon_service.call_service(
                 "number/set_value",
                 callback=LoggingAppdaemonCallback(self.appdaemon_logger),
                 entity_id=SLOT1_DISCHARGE_CURRENT_ENTITY,
-                value=discharge_current.value,
+                value=discharge_slot.current.value,
             )
 
     def _enable_slot1_discharge(self, state: SolarState) -> None:

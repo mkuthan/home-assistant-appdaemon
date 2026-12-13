@@ -12,7 +12,8 @@ from entities.entities import (
     INVERTER_STORAGE_MODE_ENTITY,
     SLOT1_DISCHARGE_CURRENT_ENTITY,
     SLOT1_DISCHARGE_ENABLED_ENTITY,
-    SLOT1_DISCHARGE_TIME_ENTITY,
+    SLOT1_DISCHARGE_END_TIME_ENTITY,
+    SLOT1_DISCHARGE_START_TIME_ENTITY,
 )
 from solar.battery_discharge_slot import BatteryDischargeSlot
 from solar.solar import Solar
@@ -335,16 +336,17 @@ def test_schedule_battery_discharge_at_4_pm(
     mock_state_factory: Mock,
     mock_battery_discharge_slot_estimator: Mock,
 ) -> None:
-    current_slot1_discharge_time = "00:00-00:00"
+    current_slot1_discharge_start_time = time.fromisoformat("00:00:00")
+    current_slot1_discharge_end_time = time.fromisoformat("00:00:00")
     current_slot1_discharge_current = BATTERY_CURRENT_ZERO
 
-    new_slot1_discharge_time = "18:00-19:00"
     new_slot1_discharge_current = BatteryCurrent(30.0)
 
     state = replace(
         state,
         is_slot1_discharge_enabled=False,
-        slot1_discharge_time=current_slot1_discharge_time,
+        slot1_discharge_start_time=current_slot1_discharge_start_time,
+        slot1_discharge_end_time=current_slot1_discharge_end_time,
         slot1_discharge_current=current_slot1_discharge_current,
     )
     mock_state_factory.create.return_value = state
@@ -363,10 +365,16 @@ def test_schedule_battery_discharge_at_4_pm(
     mock_battery_discharge_slot_estimator.estimate_battery_discharge_at_4_pm.assert_called_once_with(state, now)
 
     mock_appdaemon_service.call_service.assert_any_call(
-        "text/set_value",
+        "time/set_value",
         callback=ANY,
-        entity_id=SLOT1_DISCHARGE_TIME_ENTITY,
-        value=new_slot1_discharge_time,
+        entity_id=SLOT1_DISCHARGE_START_TIME_ENTITY,
+        time="18:00:00",
+    )
+    mock_appdaemon_service.call_service.assert_any_call(
+        "time/set_value",
+        callback=ANY,
+        entity_id=SLOT1_DISCHARGE_END_TIME_ENTITY,
+        time="19:00:00",
     )
     mock_appdaemon_service.call_service.assert_any_call(
         "number/set_value",
@@ -388,16 +396,17 @@ def test_schedule_battery_discharge_at_6_am(
     mock_state_factory: Mock,
     mock_battery_discharge_slot_estimator: Mock,
 ) -> None:
-    current_slot1_discharge_time = "00:00-00:00"
+    current_slot1_discharge_start_time = time.fromisoformat("00:00:00")
+    current_slot1_discharge_end_time = time.fromisoformat("00:00:00")
     current_slot1_discharge_current = BATTERY_CURRENT_ZERO
 
-    new_slot1_discharge_time = "06:00-08:00"
     new_slot1_discharge_current = BatteryCurrent(30.0)
 
     state = replace(
         state,
         is_slot1_discharge_enabled=False,
-        slot1_discharge_time=current_slot1_discharge_time,
+        slot1_discharge_start_time=current_slot1_discharge_start_time,
+        slot1_discharge_end_time=current_slot1_discharge_end_time,
         slot1_discharge_current=current_slot1_discharge_current,
     )
     mock_state_factory.create.return_value = state
@@ -416,10 +425,16 @@ def test_schedule_battery_discharge_at_6_am(
     mock_battery_discharge_slot_estimator.estimate_battery_discharge_at_6_am.assert_called_once_with(state, now)
 
     mock_appdaemon_service.call_service.assert_any_call(
-        "text/set_value",
+        "time/set_value",
         callback=ANY,
-        entity_id=SLOT1_DISCHARGE_TIME_ENTITY,
-        value=new_slot1_discharge_time,
+        entity_id=SLOT1_DISCHARGE_START_TIME_ENTITY,
+        time="06:00:00",
+    )
+    mock_appdaemon_service.call_service.assert_any_call(
+        "time/set_value",
+        callback=ANY,
+        entity_id=SLOT1_DISCHARGE_END_TIME_ENTITY,
+        time="08:00:00",
     )
     mock_appdaemon_service.call_service.assert_any_call(
         "number/set_value",

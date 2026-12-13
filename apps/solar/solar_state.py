@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import time
 
 from solar.storage_mode import StorageMode
 from units.battery_current import BatteryCurrent
@@ -20,7 +21,8 @@ class SolarState:
     is_eco_mode: bool  # eco mode status
     inverter_storage_mode: StorageMode  # current inverter storage mode
     is_slot1_discharge_enabled: bool  # whether slot 1 discharge is enabled
-    slot1_discharge_time: str  # discharge time for slot 1
+    slot1_discharge_start_time: time  # discharge start time for slot 1
+    slot1_discharge_end_time: time  # discharge end time for slot 1
     slot1_discharge_current: BatteryCurrent  # discharge current for slot 1
     hvac_heating_mode: str  # heating mode
     hvac_heating_temperature: Celsius  # heating setpoint

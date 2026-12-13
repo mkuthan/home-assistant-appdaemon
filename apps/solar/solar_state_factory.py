@@ -23,7 +23,8 @@ from entities.entities import (
     PV_FORECAST_TOMORROW_ENTITY,
     SLOT1_DISCHARGE_CURRENT_ENTITY,
     SLOT1_DISCHARGE_ENABLED_ENTITY,
-    SLOT1_DISCHARGE_TIME_ENTITY,
+    SLOT1_DISCHARGE_END_TIME_ENTITY,
+    SLOT1_DISCHARGE_START_TIME_ENTITY,
     WEATHER_FORECAST_ENTITY,
 )
 from solar.solar_state import SolarState
@@ -33,7 +34,7 @@ from units.battery_soc import BatterySoc
 from units.celsius import Celsius
 from units.energy_price import EnergyPrice
 from units.money import Money
-from utils.safe_converters import safe_bool, safe_float, safe_list, safe_str
+from utils.safe_converters import safe_bool, safe_float, safe_list, safe_str, safe_time
 
 
 class SolarStateFactory(Protocol):
@@ -61,7 +62,8 @@ class DefaultSolarStateFactory:
         is_eco_mode = safe_bool(self.appdaemon_state.get_state(ECO_MODE_ENTITY))
         inverter_storage_mode = safe_str(self.appdaemon_state.get_state(INVERTER_STORAGE_MODE_ENTITY))
         is_slot1_discharge_enabled = safe_bool(self.appdaemon_state.get_state(SLOT1_DISCHARGE_ENABLED_ENTITY))
-        slot1_discharge_time = safe_str(self.appdaemon_state.get_state(SLOT1_DISCHARGE_TIME_ENTITY))
+        slot1_discharge_start_time = safe_time(self.appdaemon_state.get_state(SLOT1_DISCHARGE_START_TIME_ENTITY))
+        slot1_discharge_end_time = safe_time(self.appdaemon_state.get_state(SLOT1_DISCHARGE_END_TIME_ENTITY))
         slot1_discharge_current = safe_float(self.appdaemon_state.get_state(SLOT1_DISCHARGE_CURRENT_ENTITY))
         hvac_heating_mode = safe_str(self.appdaemon_state.get_state(HEATING_ENTITY))
         hvac_heating_temperature = safe_float(self.appdaemon_state.get_state(HEATING_ENTITY, "temperature"))
@@ -90,7 +92,8 @@ class DefaultSolarStateFactory:
                 ("is_eco_mode", is_eco_mode),
                 ("inverter_storage_mode", inverter_storage_mode),
                 ("is_slot1_discharge_enabled", is_slot1_discharge_enabled),
-                ("slot1_discharge_time", slot1_discharge_time),
+                ("slot1_discharge_start_time", slot1_discharge_start_time),
+                ("slot1_discharge_end_time", slot1_discharge_end_time),
                 ("slot1_discharge_current", slot1_discharge_current),
                 ("hvac_heating_mode", hvac_heating_mode),
                 ("hvac_heating_temperature", hvac_heating_temperature),
@@ -119,7 +122,8 @@ class DefaultSolarStateFactory:
         assert is_eco_mode is not None
         assert inverter_storage_mode is not None
         assert is_slot1_discharge_enabled is not None
-        assert slot1_discharge_time is not None
+        assert slot1_discharge_start_time is not None
+        assert slot1_discharge_end_time is not None
         assert slot1_discharge_current is not None
         assert hvac_heating_mode is not None
         assert hvac_heating_temperature is not None
@@ -153,7 +157,8 @@ class DefaultSolarStateFactory:
             is_eco_mode=is_eco_mode,
             inverter_storage_mode=StorageMode(inverter_storage_mode),
             is_slot1_discharge_enabled=is_slot1_discharge_enabled,
-            slot1_discharge_time=slot1_discharge_time,
+            slot1_discharge_start_time=slot1_discharge_start_time,
+            slot1_discharge_end_time=slot1_discharge_end_time,
             slot1_discharge_current=BatteryCurrent(slot1_discharge_current),
             hvac_heating_mode=hvac_heating_mode,
             hvac_heating_temperature=Celsius(hvac_heating_temperature),

@@ -1,3 +1,6 @@
+from datetime import time
+
+
 def safe_float(value: object) -> float | None:
     try:
         return float(str(value))
@@ -27,6 +30,13 @@ def safe_str(value: object) -> str | None:
     if str(value) == "" or str(value) == "unknown" or str(value) == "unavailable":
         return None
     return str(value)
+
+
+def safe_time(value: object) -> time | None:
+    try:
+        return time.fromisoformat(str(value))
+    except (ValueError, TypeError):
+        return None
 
 
 def safe_dict(value: object) -> dict | None:
