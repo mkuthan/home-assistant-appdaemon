@@ -87,7 +87,7 @@ def state_values(
         f"{OUTDOOR_TEMPERATURE_ENTITY}:": "10.0",
         f"{AWAY_MODE_ENTITY}:": "off",
         f"{ECO_MODE_ENTITY}:": "on",
-        f"{INVERTER_STORAGE_MODE_ENTITY}:": "Self-Use",
+        f"{INVERTER_STORAGE_MODE_ENTITY}:": "Self-Use + Reserve/Backup",
         f"{SLOT1_DISCHARGE_ENABLED_ENTITY}:": "on",
         f"{SLOT1_DISCHARGE_TIME_ENTITY}:": "19:00-20:00",
         f"{SLOT1_DISCHARGE_CURRENT_ENTITY}:": "45.0",

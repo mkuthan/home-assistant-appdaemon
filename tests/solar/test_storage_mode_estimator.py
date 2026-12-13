@@ -94,7 +94,7 @@ def test_estimator_self_use_when_battery_soc_below_reserve(
 
     mock_sensor_publisher.publish.assert_called_once_with(
         "storage_mode",
-        "Self-Use",
+        "Self-Use + Reserve/Backup",
         {
             "currently_feed_in_priority": True,
             "estimated_at": now,
@@ -241,7 +241,7 @@ def test_estimator_feed_in_priority(
 
     mock_sensor_publisher.publish.assert_called_once_with(
         "storage_mode",
-        "Feed-In Priority",
+        "Feed-in Priority + Reserve/Backup",
         {
             "currently_feed_in_priority": False,
             "estimated_at": now,
