@@ -84,4 +84,5 @@ Applications are configured in `apps/apps.yaml`. See configuration files for ava
 ## References
 
 - [Home Assistant solar automation prototype](https://mkuthan.github.io/blog/2025/04/12/home-assistant-solar/)
+- [Solis Modbus integration](https://github.com/Pho3niX90/solis_modbus)
 - [Solis Cloud Control integration](https://github.com/mkuthan/solis-cloud-control)
