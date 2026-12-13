@@ -23,7 +23,7 @@ TEMPERATURE_ADJUSTMENT_ENTITY = "input_number.heat_pump_temperature_adjustment"
 # Solar/Battery entities
 BATTERY_SOC_ENTITY = "sensor.solis_modbus_battery_soc"
 
-BATTERY_RESERVE_SOC_ENTITY = "number.solis_control_battery_reserve_soc"
+BATTERY_RESERVE_SOC_ENTITY = "number.solis_modbus_backup_soc"
 BATTERY_MAX_CHARGE_CURRENT_ENTITY = "number.solis_control_battery_max_charge_current"
 BATTERY_MAX_DISCHARGE_CURRENT_ENTITY = "number.solis_control_battery_max_discharge_current"
 INVERTER_STORAGE_MODE_ENTITY = "select.solis_modbus_storage_mode"
